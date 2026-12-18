@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sala giochi UX/UI</title>
+<meta name="description" content="I giochi digitali realizzati da studenti e studentesse del modulo Principi di Game Design, Master in Interaction Design e User Interface dell'Università di Palermo.">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+:root{
+  --notte:#120B1F; --moquette:#1B1030; --neon1:#FF3EA5; --neon2:#35E0F0; --gettone:#FFC93C;
+  --testo:#F3EEFF; --tenue:#B9AED6; --pannello:#231640;
+  --pixel:'Press Start 2P', monospace; --vt:'VT323', monospace;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--notte);color:var(--testo);font:20px/1.35 var(--vt);overflow-x:clip}
+a{color:var(--neon2)}
+:focus-visible{outline:3px solid var(--gettone);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button{font:inherit;color:inherit}
+</style>
+</head>
+<body>
+
+<!-- Testata -->
+<style>
+.testata{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px);background:#0B0614;border-bottom:4px solid #2B1A4D;position:sticky;top:0;z-index:5}
+.marchio{font:12px/1 var(--pixel);white-space:nowrap;color:var(--gettone);text-decoration:none;letter-spacing:.02em}
+.nav{display:flex;gap:8px}
+@media(max-width:480px){.marchio{font-size:9px}.nav a{padding:12px 10px}}
+.nav a{font:11px/1 var(--pixel);color:var(--testo);text-decoration:none;padding:12px 14px;border:3px solid #3A2766;background:#1A1030}
+.nav a[aria-current=page]{border-color:var(--neon2);color:var(--neon2)}
+.nav a{transition:background .15s,color .15s}
+.nav a:hover,.nav a:focus-visible{background:var(--neon2);border-color:var(--neon2);color:#1A1030}
+</style>
+<header class="testata">
+  <a class="marchio" href="#">◆ Sala giochi UX/UI</a>
+  <nav class="nav" aria-label="Sezioni">
+    <a href="#" id="nav-sala">Sala</a>
+    <a href="#info" id="nav-info">Info</a>
+  </nav>
+</header>
+
+<!-- Sala -->
+<style>
+.sala{background:
+   radial-gradient(circle at 20% 30%,#2a1650 0 2px,transparent 3px) 0 0/46px 46px,
+   radial-gradient(circle at 70% 70%,#0f3a4a 0 2px,transparent 3px) 0 0/58px 58px,
+   linear-gradient(#170C2A,var(--moquette));min-height:calc(100vh - 60px);padding:clamp(28px,5vw,56px) max(4vw,16px) 64px}
+.insegna-sala{text-align:center;margin:0 auto 12px;max-width:1240px}
+.insegna-sala h1{font:clamp(26px,5.4vw,52px)/1.15 var(--pixel);margin:0;color:#FFE9F6;
+  text-shadow:0 0 4px #fff,0 0 12px var(--neon1),0 0 28px var(--neon1),0 0 48px #ff3ea580;animation:ronzio 6s infinite}
+.insegna-sala h1 span{color:#E9FDFF;text-shadow:0 0 4px #fff,0 0 12px var(--neon2),0 0 28px var(--neon2)}
+@keyframes ronzio{0%,92%,100%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}}
+.sottotitolo{font-size:22px;color:var(--tenue);margin:18px auto 0;max-width:62ch}
+.istruzione{font:11px/1.6 var(--pixel);color:var(--gettone);margin:22px 0 0;animation:lampeggio 1.2s steps(2) infinite}
+@keyframes lampeggio{50%{opacity:0}}
+.fila{display:flex;flex-wrap:wrap;justify-content:center;gap:72px 60px;max-width:1100px;margin:52px auto 0}
+.fila .posto{width:calc((100% - 180px)/4)}
+@media(max-width:960px){.fila{gap:60px 44px}.fila .posto{width:calc((100% - 88px)/3)}}
+@media(max-width:600px){.fila{gap:48px 28px}.fila .posto{width:calc((100% - 28px)/2)}}
+@media(max-width:420px){.fila{gap:40px 20px}.mob{padding:0 10px}}
+</style>
+<main id="vista-sala">
+<section class="sala" aria-labelledby="titolo-sala">
+  <div class="insegna-sala">
+    <h1 id="titolo-sala">Sala giochi <span>UX/UI</span></h1>
+    <p class="sottotitolo">Undici giochi digitali progettati da studenti e studentesse del modulo Principi di Game Design, Master in Interaction Design e User Interface dell'Università di Palermo.</p>
+    <p class="istruzione">Inserisci la moneta e gioca</p>
+  </div>
+  <div class="fila" id="fila"></div>
+</section>
+</main>
+
+<!-- Cabinato -->
+<style>
+.cab{all:unset;cursor:pointer;display:block;width:100%;position:relative;container-type:inline-size;filter:drop-shadow(0 18px 18px #0009);transition:transform .15s}
+.cab::before{content:"";position:absolute;inset:-14% -22% 2%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accento) 85%,transparent),transparent);opacity:0;transition:opacity .25s}
+.cab:hover::before,.cab:focus-visible::before,.cab.credito::before{opacity:.9}
+.cab:hover .mob,.cab:focus-visible .mob{box-shadow:inset 10px 0 0 var(--fianco),inset -10px 0 0 var(--fianco),inset 0 -6px 0 #0004,0 0 0 2px var(--accento),0 0 26px var(--accento)}
+.cab:hover .schermo,.cab:focus-visible .schermo{background:color-mix(in srgb,var(--schermo) 85%,#fff)}
+@media (hover:hover) and (pointer:fine){
+  .cab{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%237a4a00%22%20d%3D%22M5%201h6v1h2v2h1v2h1v4h-1v2h-1v2h-2v1H5v-1H3v-2H2v-2H1V6h1V4h1V2h2z%22/%3E%3Cpath%20fill%3D%22%23ffc93c%22%20d%3D%22M5%202h6v1h1v1h1v2h1v4h-1v2h-1v1h-1v1H5v-1H4v-1H3v-2H2V6h1V4h1V3h1z%22/%3E%3Cpath%20fill%3D%22%23fff1a8%22%20d%3D%22M5%203h3v1H5v1H4v2H3V5h1V4h1z%22/%3E%3Cpath%20fill%3D%22%23b87900%22%20d%3D%22M7%205h2v6H7zM6%206h1v1H6zM9%209h1v1H9z%22/%3E%3C/svg%3E") 16 16, pointer}
+  .cab .fessura{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%237a4a00%22%20d%3D%22M6%201h4v1h1v12h-1v1H6v-1H5V2h1z%22/%3E%3Cpath%20fill%3D%22%23ffc93c%22%20d%3D%22M6%202h4v12H6z%22/%3E%3Cpath%20fill%3D%22%23fff1a8%22%20d%3D%22M7%203h1v9H7z%22/%3E%3C/svg%3E") 16 16, pointer}
+  .cab:hover .fessura{border-color:var(--gettone);animation:richiamo .8s steps(2) infinite}
+}
+@keyframes richiamo{50%{border-color:#555}}
+.cab.chiede .fessura{border-color:var(--gettone);box-shadow:0 0 12px var(--gettone)}
+.cab.credito .start{display:none}.cab.credito .accreditato{display:block;animation:none}
+.cab .accreditato{display:none}
+.moneta{position:absolute;width:22px;height:22px;z-index:5;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%237a4a00%22%20d%3D%22M5%201h6v1h2v2h1v2h1v4h-1v2h-1v2h-2v1H5v-1H3v-2H2v-2H1V6h1V4h1V2h2z%22/%3E%3Cpath%20fill%3D%22%23ffc93c%22%20d%3D%22M5%202h6v1h1v1h1v2h1v4h-1v2h-1v1h-1v1H5v-1H4v-1H3v-2H2V6h1V4h1V3h1z%22/%3E%3Cpath%20fill%3D%22%23fff1a8%22%20d%3D%22M5%203h3v1H5v1H4v2H3V5h1V4h1z%22/%3E%3Cpath%20fill%3D%22%23b87900%22%20d%3D%22M7%205h2v6H7zM6%206h1v1H6zM9%209h1v1H9z%22/%3E%3C/svg%3E") center/contain no-repeat;animation:inserisci .45s ease-in forwards}
+@keyframes inserisci{0%{transform:translateY(-26px) scaleX(1)}60%{transform:translateY(-6px) scaleX(.25)}100%{transform:translateY(4px) scaleX(.2);opacity:0}}
+.cab:focus-visible{outline:3px solid var(--gettone);outline-offset:8px}
+.mob{position:relative;background:var(--mobile);border-radius:6px 6px 2px 2px;padding:0 14px 0;
+  box-shadow:inset 10px 0 0 var(--fianco),inset -10px 0 0 var(--fianco),inset 0 -6px 0 #0004}
+.mob::before,.mob::after{content:"";position:absolute;top:0;bottom:0;width:4px;background:var(--accento)}
+.mob::before{left:8px}.mob::after{right:8px}
+.ins{margin:0 -6px;position:relative;top:-2px;background:var(--insegna);color:var(--insegnaTesto);border:4px solid #0006;border-radius:4px;
+  height:82px;display:grid;place-items:center;padding:6px 8px;overflow:hidden;text-align:center;
+  font-family:var(--font);font-size:calc(clamp(12px,10cqi,22px) * var(--dim));line-height:1.05;box-shadow:0 0 18px color-mix(in srgb,var(--insegna) 55%,transparent)}
+.ins{animation:insegna 7s infinite;animation-delay:var(--rit,0s)}
+@keyframes insegna{0%,86%,100%{filter:brightness(1)}88%{filter:brightness(.6)}89%{filter:brightness(1.15)}91%{filter:brightness(.75)}93%{filter:brightness(1)}}
+.schermo{animation:respiro 4s ease-in-out infinite;animation-delay:var(--rit,0s)}
+@keyframes respiro{50%{box-shadow:inset 0 0 22px #0008,0 0 14px color-mix(in srgb,var(--schermo) 45%,transparent)}}
+.schermo::before{content:"";position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(#fff0,#ffffff14,#fff0);animation:scansione 5s linear infinite;animation-delay:var(--rit,0s);pointer-events:none}
+@keyframes scansione{to{top:130%}}
+.cab:hover .ins,.cab:focus-visible .ins{animation:none;filter:brightness(1.2)}
+.cab:hover .start,.cab:focus-visible .start{animation-duration:.4s}
+.ins.alone{text-shadow:0 0 6px currentColor,0 0 16px currentColor}
+.ins.spaziato{letter-spacing:.22em;text-transform:uppercase;font-size:calc(clamp(10px,7cqi,15px) * var(--dim))}
+.strisce .ins{border-bottom:8px solid;border-image:repeating-linear-gradient(45deg,#FFD23F 0 8px,#111 8px 16px) 8}
+.cornice{margin:12px 2px 0;background:#0B0B0F;border-radius:10px 10px 4px 4px;padding:12px;box-shadow:inset 0 0 0 3px #000,inset 0 4px 10px #000}
+.schermo{aspect-ratio:4/3;border-radius:14px/18px;background:var(--schermo);color:var(--schermoTesto);position:relative;overflow:hidden;
+  display:grid;place-items:center;text-align:center;padding:10px;box-shadow:inset 0 0 22px #0008}
+.schermo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 2px,#0002 2px 3px),radial-gradient(ellipse at 30% 20%,#fff3,#0000 55%);pointer-events:none}
+.ritratto{width:56%;image-rendering:pixelated;display:block;margin:0 auto}
+.start{font:clamp(6px,4.4cqi,8px)/1 var(--pixel);margin-top:8px;display:block;white-space:nowrap;animation:lampeggio 1.2s steps(2) infinite}
+.cab .tocco{display:none}
+@media not ((hover:hover) and (pointer:fine)){.cab .moneta-txt{display:none}.cab .tocco{display:block}}
+.console{margin:-6px -10px 0;height:46px;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px;padding-top:6px}
+.console::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--fianco),var(--mobile));clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);box-shadow:0 -2px 0 #0006}
+.leva{width:8px;height:20px;background:#1a1a1a;position:relative;top:-8px;border-radius:2px}
+.leva::before{content:"";position:absolute;top:-14px;left:-7px;width:22px;height:22px;border-radius:50%;background:var(--accento);box-shadow:inset -4px -4px 0 #0005,inset 3px 3px 0 #fff4,0 3px 3px #0007}
+.leva::after{content:"";position:absolute;bottom:-4px;left:-6px;width:20px;height:6px;border-radius:50%;background:#0008}
+.tasto{width:15px;height:15px;border-radius:50%;background:var(--accento);box-shadow:inset -2px -2px 0 #0005,0 2px 0 #0008}
+.tasto+.tasto{background:var(--schermoTesto)}
+.base{background:var(--mobile);margin:0;padding:12px 24px 16px;box-shadow:inset 10px 0 0 var(--fianco),inset -10px 0 0 var(--fianco)}
+.gettoniera{display:flex;justify-content:center;gap:10px}
+.fessura{position:relative;width:30px;height:40px;background:#111;border:3px solid #555;border-radius:3px;display:grid;place-items:center}
+.fessura::after{content:"";width:3px;height:14px;background:#e33;box-shadow:0 0 6px #f44}
+.targa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font:20px/1.1 var(--vt);color:var(--testo);text-align:center}
+.info-btn{flex:none;position:relative;width:30px;height:30px;border:2px solid var(--accento);background:#1A1030;color:var(--accento);font:10px/1 var(--pixel);cursor:pointer;display:grid;place-items:center}
+.info-btn::before{content:"";position:absolute;inset:-7px}
+.info-btn:hover,.info-btn:focus-visible{background:var(--accento);color:#1A1030}
+.info-btn::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#0B0614;color:var(--testo);border:2px solid var(--accento);padding:6px 8px;font:9px/1 var(--pixel);opacity:0;pointer-events:none;transition:opacity .15s}
+.info-btn:hover::after,.info-btn:focus-visible::after{opacity:1}
+</style>
+
+<!-- Info -->
+<style>
+.info{display:none;padding:clamp(28px,5vw,56px) max(4vw,16px) 64px;background:var(--moquette);min-height:calc(100vh - 60px)}
+.info>div{max-width:760px;margin:0 auto}
+.info h2{font:clamp(18px,3vw,26px)/1.3 var(--pixel);color:var(--neon2);margin:0 0 24px}
+.info h3{font:13px/1.4 var(--pixel);color:var(--gettone);margin:32px 0 10px}
+.info p{font-size:22px;margin:0 0 14px;max-width:64ch}
+.info em{font-style:normal;color:var(--neon1)}
+.info .tasto-i{display:inline-grid;place-items:center;width:24px;height:24px;border:2px solid var(--gettone);color:var(--gettone);font:9px/1 var(--pixel);vertical-align:2px}
+.info .moneta-i{color:var(--gettone)}
+</style>
+<section class="info" id="vista-info" aria-labelledby="titolo-info">
+  <div>
+    <h2 id="titolo-info">Che cos'è questa sala</h2>
+    <p><em>Undici cabinati, undici giochi digitali.</em> Li hanno progettati studenti e studentesse del modulo Principi di Game Design, nel Master universitario di I livello in Interaction Design e User Interface (UX/UI) dell'Università di Palermo, <em>anno accademico 2026/2027</em>.</p>
+    <p>Ogni gioco è partito da una <em>passione personale</em>. È stato provato prima come prototipo di carta, poi costruito con l'aiuto dell'intelligenza artificiale e infine pubblicato su GitHub Pages.</p>
+    <h3>Come si gioca</h3>
+    <p><span class="moneta-i">Inserisci la moneta</span> nella gettoniera di un cabinato per far partire il gioco; da telefono basta toccare il cabinato. Il pulsante <span class="tasto-i" aria-hidden="true">i</span><span class="sr"> i</span> accanto al nome apre la scheda del gioco e di chi lo ha progettato. Alcuni giochi si aprono in una nuova scheda del browser.</p>
+    <h3>Ringraziamenti</h3>
+    <p>Grazie al <em>prof. Salvatore Di Dio</em> e ai tre mentori, <em>Stefano Besi</em>, <em>Gero Micciché</em> e <em>Salvo "Frobby" Miranda</em>, che hanno arricchito il modulo con le loro testimonianze e hanno dato a ogni studente e studentessa un riscontro puntuale sul proprio gioco.</p>
+    <h3>Crediti e licenze</h3>
+    <p>Modulo e sala giochi a cura di <a id="link-docente" href="https://www.linkedin.com/in/domenicoschillaci/" target="_blank" rel="noopener">Domenico Schillaci</a>.</p>
+    <p><em>Ogni gioco appartiene a chi lo ha progettato.</em> Caratteri, immagini e altri elementi grafici usati nei giochi, con le rispettive licenze, sono indicati all'interno dei giochi stessi. I cabinati riprendono colori e caratteri dei giochi solo per richiamarli.</p>
+    <p>I caratteri della sala sono distribuiti con licenza SIL Open Font License 1.1 e sono ospitati nel sito stesso, insieme ai testi delle licenze. <em>La sala non usa cookie né strumenti di tracciamento</em>; i giochi restano sui siti GitHub Pages di chi li ha progettati e seguono le regole di quei siti.</p>
+    <p>Nomi, autoritratti e link sono pubblicati con il consenso di ciascuno e ciascuna. Per correggere o togliere una scheda, basta un messaggio diretto a <a href="https://www.linkedin.com/in/domenicoschillaci/" target="_blank" rel="noopener">Domenico Schillaci su LinkedIn</a>.</p>
+    <p><a href="https://www.unipa.it/dipartimenti/architettura/master/interactiondesigneuserinterfaceuxui" target="_blank" rel="noopener">Pagina del master sul sito dell'Università di Palermo</a></p>
+  </div>
+</section>
+
+<!-- Scheda -->
+<style>
+.velo{position:fixed;inset:0;background:#07030Dcc;display:none;z-index:10;overflow-y:auto;padding:24px 16px}
+.velo.aperto{display:block}
+.scheda{max-width:980px;margin:0 auto;background:var(--pannello);border:4px solid #000;box-shadow:0 0 0 4px var(--accento),0 20px 60px #000}
+.sch-test{background:var(--insegna);color:var(--insegnaTesto);padding:22px 64px 22px 24px;position:relative}
+.sch-test h2{margin:0;font-family:var(--font);font-size:calc(40px * var(--dim));line-height:1.05;font-weight:inherit}
+.sch-test h2.alone{text-shadow:0 0 6px currentColor,0 0 16px currentColor}
+.sch-test h2.spaziato{letter-spacing:.2em;text-transform:uppercase;font-size:calc(28px * var(--dim))}
+.chiudi{position:absolute;top:12px;right:12px;width:44px;height:44px;border:3px solid currentColor;background:none;cursor:pointer;font:14px var(--pixel);color:inherit}
+.sch-corpo{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;padding:24px}
+@media(max-width:720px){.sch-corpo{grid-template-columns:minmax(0,1fr)}}
+.giocatore{text-align:center}
+.giocatore .ritratto{width:100%;max-width:220px;background:var(--schermo);border:6px solid #000;box-shadow:0 0 0 4px var(--accento)}
+.giocatore .etichetta{font:9px/1 var(--pixel);color:var(--tenue);margin:18px 0 8px}
+.giocatore h3{font:13px/1.5 var(--pixel);margin:0 0 14px}
+.collegamenti{display:flex;flex-direction:column;gap:8px}
+.bott{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;font:10px/1.3 var(--pixel);text-decoration:none;
+  border:3px solid #000;box-shadow:0 4px 0 #000;cursor:pointer;background:#3A2766;color:var(--testo)}
+.bott{transition:background .15s,color .15s,box-shadow .15s}
+.bott:hover,.bott:focus-visible{background:var(--accento,var(--gettone));color:#1A1030;box-shadow:0 4px 0 #000,0 0 16px var(--accento,var(--gettone))}
+.bott:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.bott.primario{background:var(--gettone);color:#1A1030;font-size:13px;padding:14px 22px}
+.bott.primario:hover,.bott.primario:focus-visible{background:#FFE89A;box-shadow:0 4px 0 #000,0 0 22px var(--gettone)}
+.chiudi{transition:background .15s,color .15s}
+.chiudi:hover,.chiudi:focus-visible{background:var(--accento);color:#1A1030;border-color:var(--accento)}
+.bott[aria-disabled=true]{opacity:.45;pointer-events:none}
+.campo{margin:0 0 20px}
+.campo h4{font:10px/1.4 var(--pixel);color:var(--gettone);margin:0 0 8px}
+.campo p{margin:0;font-size:22px}
+.vuoto{color:var(--tenue);font-style:normal}
+.scale{display:grid;gap:14px;margin:0 0 20px}
+.scala{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;font-size:18px;color:var(--tenue)}
+.scala .dx{text-align:right}
+.scala b{display:block;grid-column:1/-1;font:9px/1 var(--pixel);color:var(--testo);font-weight:400}
+.tacche{display:flex;gap:4px}
+.tacche i{width:18px;height:18px;background:#3A2766;border:2px solid #000}
+.tacche i.on{background:var(--accento)}
+.dati{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 22px}
+.dati div{font-size:20px}.dati span{display:block;font:9px/1.4 var(--pixel);color:var(--gettone)}
+.azioni{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+</style>
+<div class="velo" id="velo-scheda" role="dialog" aria-modal="true" aria-labelledby="sch-titolo">
+  <article class="scheda" id="scheda"></article>
+</div>
+
+<!-- Gioca -->
+<style>
+.gioca{position:fixed;inset:0;z-index:20;background:#05020A;display:none;flex-direction:column}
+.gioca.aperto{display:flex}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;background:#0B0614;border-bottom:4px solid var(--accento)}
+.barra strong{font:11px/1.3 var(--pixel);margin-right:auto;color:var(--testo)}
+.vano{flex:1;padding:12px;display:flex}
+.vano iframe{flex:1;width:100%;border:0;border-radius:10px;background:#000;box-shadow:0 0 0 6px #111,0 0 30px color-mix(in srgb,var(--accento) 40%,transparent)}
+.fuori{margin:auto;text-align:center;max-width:44ch}
+.fuori p{font-size:22px}
+</style>
+<div class="gioca" id="gioca" role="dialog" aria-modal="true" aria-label="Gioco in corso">
+  <div class="barra">
+    <strong id="gioca-titolo"></strong>
+    <button class="bott" id="gioca-schermo" type="button">Schermo intero</button>
+    <a class="bott" id="gioca-scheda" target="_blank" rel="noopener">Apri in una nuova scheda</a>
+    <a class="bott" id="gioca-info">Scheda del gioco</a>
+    <button class="bott" id="gioca-esci" type="button">Torna alla sala</button>
+  </div>
+  <div class="vano" id="vano"></div>
+</div>
+
+<!-- Piè di pagina -->
+<style>
+.piede{padding:22px max(4vw,16px);background:#0B0614;color:var(--tenue);font-size:18px;text-align:center;border-top:4px solid #2B1A4D}
+</style>
+<footer class="piede">Modulo Principi di Game Design · Master UX/UI · Università di Palermo · a.a. 2026/2027</footer>
+
+<script src="giochi.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Ordine casuale a ogni caricamento (mescolamento di Fisher-Yates)
+const G = (window.GIOCHI || []).slice();
+for (let i = G.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [G[i], G[j]] = [G[j], G[i]]; }
+
+// Ritratto segnaposto in pixel art (16x16), colorato con l'accento del gioco
+const SAGOMA = ["0000011111100000","0000111111110000","0001111111111000","0001122222211000","0001222222221000","0001232222321000","0001222222221000","0001222332221000","0000122222210000","0000012222100000","0000001221000000","0000444444440000","0004444444444000","0044444444444400","0044444444444400","0044444444444400"];
+function segnaposto(t){
+  const col = {1:"#2a1d14",2:"#c9a48a",3:"#1b1b1b",4:t.accento};
+  let r = "";
+  SAGOMA.forEach((riga,y)=>[...riga].forEach((v,x)=>{ if(v!=="0") r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${col[v]}"/>`; }));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="${t.schermo}"/>${r}</svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(svg);
+}
+const ritratto = g => g.autoritratto ? esc(g.autoritratto) : segnaposto(g.tema);
+const vars = t => `--mobile:${t.mobile};--fianco:${t.fianco};--insegna:${t.insegna};--insegnaTesto:${t.insegnaTesto};--schermo:${t.schermo};--schermoTesto:${t.schermoTesto};--accento:${t.accento};--font:${t.font};--dim:${t.dimensione||1}`;
+const classi = t => [t.alone?"alone":"", t.spaziato?"spaziato":""].join(" ");
+
+// Fila dei cabinati
+$("#fila").innerHTML = G.map((g,i) => `
+  <div class="posto" style="${vars(g.tema)};--rit:-${(i*1.7)%7}s">
+  <button class="cab ${g.tema.strisce?"strisce":""}" data-slug="${esc(g.slug)}" aria-label="Gioca a ${esc(g.titolo)} di ${esc(g.autore)}">
+    <div class="mob">
+      <div class="ins ${classi(g.tema)}">${esc(g.titolo)}</div>
+      <div class="cornice"><div class="schermo"><div>
+        <img class="ritratto" src="${ritratto(g)}" alt="">
+        <span class="start moneta-txt">Inserisci moneta</span><span class="start tocco">Tocca e gioca</span><span class="start accreditato">Credito 1</span>
+      </div></div></div>
+      <div class="console"><span class="leva"></span><span class="tasto"></span><span class="tasto"></span></div>
+    </div>
+    <div class="base"><div class="gettoniera"><span class="fessura"></span><span class="fessura"></span></div></div>
+  </button>
+  <div class="targa"><span>${esc(g.autore)}</span><button class="info-btn" type="button" data-scheda="${esc(g.slug)}" data-tip="Scheda del gioco" aria-label="Scheda di ${esc(g.titolo)}">i</button></div>
+  </div>`).join("");
+
+// Scheda
+const vuoto = '<span class="vuoto">In arrivo</span>';
+const testo = v => v ? esc(v) : vuoto;
+function scala(nome, sx, dx, v){
+  const tacche = [1,2,3,4,5].map(i => `<i class="${v && i<=v ? "on" : ""}"></i>`).join("");
+  return `<div class="scala"><b>${nome}${v?"":" · in arrivo"}</b><span>${sx}</span><span class="tacche" role="img" aria-label="${nome}: ${v||"non indicato"} su 5">${tacche}</span><span class="dx">${dx}</span></div>`;
+}
+function apriScheda(g){
+  const t = g.tema;
+  const s = $("#scheda");
+  s.style.cssText = vars(t);
+  s.innerHTML = `
+    <header class="sch-test">
+      <h2 id="sch-titolo" class="${classi(t)}">${esc(g.titoloScheda || g.titolo)}</h2>
+      <button class="chiudi" id="sch-chiudi" type="button" aria-label="Chiudi la scheda">X</button>
+    </header>
+    <div class="sch-corpo">
+      <div class="giocatore">
+        <img class="ritratto" src="${ritratto(g)}" alt="Autoritratto in pixel art di ${esc(g.autore)}">
+        <p class="etichetta">Progettato da</p>
+        <h3>${esc(g.autore)}</h3>
+        ${g.linkedin || g.portfolio ? `<div class="collegamenti">
+          ${g.linkedin ? `<a class="bott" href="${esc(g.linkedin)}" target="_blank" rel="noopener">Profilo LinkedIn</a>` : ""}
+          ${g.portfolio ? `<a class="bott" href="${esc(g.portfolio)}" target="_blank" rel="noopener">Portfolio</a>` : ""}
+        </div>` : ""}
+      </div>
+      <div>
+        ${g.descrizione ? `<div class="campo"><h4>Il gioco</h4><p>${esc(g.descrizione)}</p></div>` : ""}
+        ${g.origine ? `<div class="campo"><h4>Come è nato</h4><p>${esc(g.origine)}</p></div>` : ""}
+        <div class="scale">
+          ${scala("Difficoltà","Si impara subito","Punisce ogni errore",g.difficolta)}
+          ${scala("Ritmo","Riflessivo","Frenetico",g.ritmo)}
+          ${scala("Caso o abilità","Decide la fortuna","Decide la bravura",g.caso)}
+        </div>
+        <div class="dati">
+          <div><span>Durata</span>${testo(g.durata)}</div>
+          <div><span>Da telefono</span>${testo(g.telefono)}</div>
+          <div><span>Comandi</span>${testo(g.comandi)}</div>
+        </div>
+        <div class="azioni">
+          <a class="bott primario" href="#gioca-${esc(g.slug)}">Gioca</a>
+          <a class="bott" href="${esc(g.url)}" target="_blank" rel="noopener">Apri in una nuova scheda</a>
+        </div>
+      </div>
+    </div>`;
+  $("#velo-scheda").classList.add("aperto");
+  $("#sch-chiudi").onclick = () => location.hash = "";
+  $("#sch-chiudi").focus();
+}
+
+// Gioca
+function apriGioco(g){
+  const p = $("#gioca");
+  p.style.cssText = vars(g.tema);
+  $("#gioca-titolo").textContent = `${g.titolo} · ${g.autore}`;
+  $("#gioca-scheda").href = g.url;
+  $("#vano").innerHTML = g.incorpora
+    ? `<iframe src="${esc(g.url)}" title="${esc(g.titolo)}" allow="fullscreen; pointer-lock; autoplay; gamepad" allowfullscreen></iframe>`
+    : `<div class="fuori"><p>Questo gioco funziona meglio a schermo pieno, in una nuova scheda del browser.</p><a class="bott primario" href="${esc(g.url)}" target="_blank" rel="noopener">Apri ${esc(g.titolo)}</a></div>`;
+  $("#gioca-schermo").hidden = !g.incorpora;
+  p.classList.add("aperto");
+  $("#gioca-esci").onclick = () => location.hash = "";
+  $("#gioca-info").href = "#" + g.slug;
+  $("#gioca-schermo").onclick = () => { const f = $("#vano iframe"); f?.requestFullscreen?.().catch(()=>{}); };
+}
+
+// Navigazione: #info, #<slug> (scheda), #gioca-<slug>
+function chiudiTutto(){
+  $("#velo-scheda").classList.remove("aperto");
+  $("#gioca").classList.remove("aperto");
+  $("#vano").innerHTML = "";
+}
+function vai(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  chiudiTutto();
+  const info = h === "info";
+  $("#vista-sala").style.display = info ? "none" : "";
+  $("#vista-info").style.display = info ? "block" : "none";
+  $("#nav-sala").toggleAttribute("aria-current", !info); if(!info) $("#nav-sala").setAttribute("aria-current","page");
+  $("#nav-info").toggleAttribute("aria-current", info); if(info) $("#nav-info").setAttribute("aria-current","page");
+  document.body.style.overflow = "";
+  if (info || !h) return;
+  const gioca = h.startsWith("gioca-");
+  const g = G.find(x => x.slug === (gioca ? h.slice(6) : h));
+  if (!g) return;
+  document.body.style.overflow = "hidden";
+  gioca ? apriGioco(g) : apriScheda(g);
+}
+// Moneta: con il mouse si inserisce nella gettoniera; da tastiera (Invio) o al tocco basta il cabinato
+const mouse = matchMedia("(hover:hover) and (pointer:fine)");
+const fermo = matchMedia("(prefers-reduced-motion:reduce)");
+function accredita(b, fessura){
+  if (b.classList.contains("credito")) return;
+  b.classList.remove("chiede");
+  b.classList.add("credito");
+  if (fessura && !fermo.matches){ const m = document.createElement("i"); m.className = "moneta"; m.style.left = (fessura.offsetWidth/2 - 11) + "px"; m.style.top = "0px"; fessura.appendChild(m); }
+  setTimeout(() => { b.classList.remove("credito"); b.querySelector(".moneta")?.remove(); location.hash = "gioca-" + b.dataset.slug; }, fermo.matches ? 0 : 650);
+}
+$("#fila").addEventListener("click", e => {
+  const s = e.target.closest(".info-btn"); if (s) { location.hash = s.dataset.scheda; return; }
+  const b = e.target.closest(".cab"); if (!b) return;
+  const fessura = e.target.closest(".fessura");
+  const tastiera = e.detail === 0;
+  if (fessura || tastiera || !mouse.matches) return accredita(b, fessura);
+  b.classList.add("chiede");
+  clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("chiede"), 1600);
+});
+$("#velo-scheda").addEventListener("click", e => { if (e.target.id === "velo-scheda") location.hash = ""; });
+addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  const h = location.hash.slice(1);
+  if (h && h !== "info") location.hash = "";
+});
+addEventListener("hashchange", vai);
+vai();
+}
+</script>
+</body>
+</html>
